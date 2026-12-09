@@ -17,6 +17,15 @@ require('dotenv').config();
 
 const pino = require('pino');
 const qrcode = require('qrcode-terminal');
+const http = require('http');
+
+// Servidorzinho só para o Render (Web Service grátis) saber que o
+// bot está vivo: responde "ok" na porta que o Render dá (PORT).
+// No Termux não atrapalha nada.
+if (process.env.PORT) {
+  http.createServer((req, res) => { res.writeHead(200); res.end('ok'); })
+    .listen(process.env.PORT, () => console.log('🌐 Servidor na porta ' + process.env.PORT));
+}
 const {
   default: makeWASocket,
   useMultiFileAuthState,
