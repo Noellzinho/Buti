@@ -30,7 +30,7 @@ const {
   default: makeWASocket,
   useMultiFileAuthState,
   DisconnectReason,
-  fetchLatestWaWebVersion,
+  fetchLatestBaileysVersion,
   makeCacheableSignalKeyStore,
   Browsers,
   downloadMediaMessage
@@ -182,7 +182,7 @@ async function onMessage(sock, msg) {
 }
 
 async function start() {
-  const { version } = await fetchLatestWaWebVersion();
+  const { version } = await fetchLatestBaileysVersion();
   const { state: authState, saveCreds } = await useMultiFileAuthState('auth_info');
 
   // Número do segundo número, para o código de pareamento (opcional).
